@@ -14,26 +14,26 @@
   }
 
   body {
-    background-color: #070913;
+    background-color: #0b1020;
     color: #cbd5e1;
     font-family: 'Inter', system-ui, sans-serif;
     overflow-x: hidden;
     letter-spacing: -0.01em;
 
     /* Subtle dot-grid background pattern */
-    background-image: radial-gradient(circle, rgba(99, 102, 241, 0.07) 1px, transparent 1px);
+    background-image: radial-gradient(circle, rgba(99, 102, 241, 0.08) 1px, transparent 1px);
     background-size: 28px 28px;
   }
 
   body.light {
     background-color: #f8fafc;
     color: #1e293b;
-    background-image: radial-gradient(circle, rgba(99, 102, 241, 0.12) 1px, transparent 1px);
+    background-image: radial-gradient(circle, rgba(99, 102, 241, 0.09) 1px, transparent 1px);
   }
 
   h1, h2, h3 {
-    font-family: 'Urbanist', 'Inter', sans-serif;
-    letter-spacing: -0.02em;
+    font-family: 'Geist', 'Inter', sans-serif;
+    letter-spacing: -0.03em;
   }
 
   h4, h5, h6 {
@@ -51,31 +51,19 @@
   }
 }
 
-/* Typography utility overrides */
+/* Typography utilities */
 .font-sans {
   font-family: 'Inter', system-ui, sans-serif;
 }
 
 .font-display {
-  font-family: 'Urbanist', sans-serif;
-  letter-spacing: -0.02em;
+  font-family: 'Geist', sans-serif;
+  letter-spacing: -0.03em;
 }
 
 .font-mono, .font-code {
   font-family: 'Fira Code', monospace;
   font-feature-settings: "liga" 1, "calt" 1;
-}
-
-/* Glassmorphism utility */
-.glass-card {
-  background: rgba(12, 14, 29, 0.7);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-}
-
-.glass-card:hover {
-  border-color: rgba(99, 102, 241, 0.35);
 }
 
 /* Custom scrollbar */
@@ -84,7 +72,7 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #070913;
+  background: #0b1020;
 }
 
 body.light ::-webkit-scrollbar-track {
@@ -114,94 +102,22 @@ body.light ::-webkit-scrollbar-thumb {
   animation: blink 1s step-end infinite;
 }
 
-/* ------------------------------------------------------------- */
-/* Light Mode Precise Theme Overrides                           */
-/* ------------------------------------------------------------- */
-html.light nav {
-  background-color: rgba(255, 255, 255, 0.90) !important;
-  border-bottom-color: rgba(0, 0, 0, 0.08) !important;
-}
-
-html.light footer {
-  background-color: #f8fafc !important;
-  border-top-color: rgba(0, 0, 0, 0.08) !important;
-}
-
-/* Heading & general typography in light mode */
-html.light h1,
-html.light h2,
-html.light h3,
-html.light h4,
-html.light h5,
-html.light h6 {
-  color: #0f172a !important;
-}
-
-/* Plain text spans inside headings in light mode MUST be dark */
-html.light h1 span:not([class*="bg-clip-text"]),
-html.light h2 span:not([class*="bg-clip-text"]),
-html.light h3 span:not([class*="bg-clip-text"]) {
-  color: #0f172a !important;
-  -webkit-text-fill-color: #0f172a !important;
-}
-
-/* Gradient text elements should STRICTLY keep transparent fill */
-html.light .bg-clip-text,
-html.light [class*="bg-clip-text"] {
-  -webkit-text-fill-color: transparent !important;
-  color: transparent !important;
-}
-
-/* Only Gradient BUTTONS and LINKS get white text */
-html.light button[class*="bg-gradient-to-r"],
-html.light a[class*="bg-gradient-to-r"] {
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
-}
-
-/* General body texts */
-html.light p {
-  color: #475569;
-}
-
-/* Card backgrounds and borders are now handled via Tailwind classes in components (e.g. bg-white/95 dark:bg-[#0c0e1d]) */
-
-/* Form input fields */
-html.light input,
-html.light textarea {
-  background-color: #ffffff !important;
-  border-color: #cbd5e1 !important;
-  color: #0f172a !important;
-}
-
-html.light input::placeholder,
-html.light textarea::placeholder {
-  color: #94a3b8 !important;
-}
-
-html.light input:focus,
-html.light textarea:focus {
-  border-color: #6366f1 !important;
-}
-
-/* Invert filter reset in light mode for monochrome SVGs */
+/* Invert filter reset in light mode for dark-only monochrome SVGs */
 html.light .invert {
   filter: none !important;
 }
 
-/* Ultra-fast 60-120fps GPU Hardware Accelerated View Transition */
+/* View Transitions for theme switching */
 ::view-transition-group(root) {
   animation: none;
 }
 
-/* New view sits quietly underneath, completely rendered */
 ::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
   z-index: 1;
 }
 
-/* Old view fades away on top, revealing the new view natively */
 ::view-transition-old(root) {
   animation: fade-out-old 50ms ease-out both;
   z-index: 9999;

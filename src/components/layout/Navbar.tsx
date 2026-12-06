@@ -133,7 +133,7 @@ export const Navbar: React.FC = () => {
 
     return (
         <>
-            <nav className="fixed top-0 left-0 right-0 z-50 bg-slate-50 dark:bg-[#070913]/85 backdrop-blur-2xl border-b border-black/10 dark:border-white/[0.06] transition-all duration-300">
+            <nav className="fixed top-0 left-0 right-0 z-50 bg-slate-50 dark:bg-[#0b1020]/85 backdrop-blur-2xl border-b border-black/10 dark:border-white/[0.08] transition-all duration-300">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
                 {/* Logo */}
                 <Link
@@ -160,7 +160,7 @@ export const Navbar: React.FC = () => {
                                 key={link.label}
                                 href={isHome ? link.href : `/${link.href}`}
                                 onClick={(e) => handleNavClick(e, link.href)}
-                                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all duration-300 ease-in-out cursor-pointer outline-none focus:outline-none focus-visible:outline-none ring-0 focus:ring-0 focus-visible:ring-0 select-none ${
+                                className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-all duration-300 ease-in-out cursor-pointer outline-none focus:outline-none focus-visible:outline-none ring-0 focus:ring-0 focus-visible:ring-0 select-none ${
                                     isActive
                                         ? 'bg-indigo-500/10 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 border-indigo-500/30 shadow-sm shadow-indigo-500/20'
                                         : 'bg-transparent text-slate-500 dark:text-slate-400 border-transparent hover:text-slate-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5'
@@ -190,7 +190,7 @@ export const Navbar: React.FC = () => {
                     <ThemeToggle />
                     <button
                         onClick={() => setIsOpen(true)}
-                        className="p-2 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-black/5 dark:hover:bg-white/5 focus:outline-none outline-none"
+                        className="p-2 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-black/5 dark:hover:bg-white/5 focus:outline-none outline-none"
                         aria-label="Open Menu"
                     >
                         <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -211,7 +211,7 @@ export const Navbar: React.FC = () => {
 
             {/* Slide-out Drawer Panel (Full Screen Height, Solid Opaque) */}
             <div
-                className={`fixed top-0 right-0 bottom-0 h-[100dvh] max-h-[100dvh] w-[280px] sm:w-[320px] bg-slate-50 dark:bg-[#0c0e1d] border-l border-black/10 dark:border-white/10 shadow-2xl p-5 sm:p-6 pb-8 sm:pb-6 flex flex-col justify-between overflow-y-auto transition-transform duration-300 ease-out z-[101] overscroll-contain ${
+                className={`fixed top-0 right-0 bottom-0 h-[100dvh] max-h-[100dvh] w-[280px] sm:w-[320px] bg-slate-50 dark:bg-[#12182b] border-l border-black/10 dark:border-white/10 shadow-2xl p-5 sm:p-6 pb-8 sm:pb-6 flex flex-col justify-between overflow-y-auto transition-transform duration-300 ease-out z-[101] overscroll-contain ${
                     isOpen ? 'translate-x-0' : 'translate-x-full'
                 }`}
             >
@@ -223,7 +223,7 @@ export const Navbar: React.FC = () => {
                         </div>
                         <button
                             onClick={() => setIsOpen(false)}
-                            className="p-2 rounded-xl text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-colors focus:outline-none"
+                            className="p-2 rounded-lg text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-colors focus:outline-none"
                             aria-label="Close Menu"
                         >
                             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -244,7 +244,7 @@ export const Navbar: React.FC = () => {
                                         handleNavClick(e, link.href);
                                         setIsOpen(false);
                                     }}
-                                    className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold transition-all select-none ${
+                                    className={`flex items-center justify-between px-4 py-3 rounded-lg text-sm font-semibold transition-all select-none ${
                                         isActive
                                             ? 'bg-indigo-500/10 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 font-bold border border-indigo-500/20 shadow-sm'
                                              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5'
@@ -252,7 +252,7 @@ export const Navbar: React.FC = () => {
                                     style={{ fontFamily: "'Inter', sans-serif" }}
                                 >
                                     <span>{link.label}</span>
-                                    {isActive && <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-pulse" />}
+                                    {isActive && <span className="w-1.5 h-1.5 rounded-full bg-indigo-500" />}
                                 </a>
                             );
                         })}

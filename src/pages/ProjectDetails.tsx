@@ -1,5 +1,6 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
+import { ArrowLeft } from 'lucide-react';
 import { projects } from '../data/projects';
 import { Badge } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
@@ -25,14 +26,15 @@ export const ProjectDetails: React.FC = () => {
   }
 
   return (
-    <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-24 space-y-10">
+    <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-20 space-y-8">
       {/* Back Button */}
       <div>
         <Link
           to="/projects"
-          className="inline-flex items-center gap-2 text-xs font-mono text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
         >
-          Back to Projects
+          <ArrowLeft className="w-3.5 h-3.5" />
+          <span>Back to Projects</span>
         </Link>
       </div>
 
@@ -62,12 +64,12 @@ export const ProjectDetails: React.FC = () => {
             </Button>
           )}
           {project.links.apk && (
-            <Button variant="primary" size="md" href={project.links.apk} external>
+            <Button variant={project.links.web ? 'outline' : 'primary'} size="md" href={project.links.apk} external>
               Download APK
             </Button>
           )}
           {project.links.github && (
-            <Button variant="primary" size="md" href={project.links.github} external>
+            <Button variant="outline" size="md" href={project.links.github} external>
               Source Code
             </Button>
           )}
@@ -81,7 +83,7 @@ export const ProjectDetails: React.FC = () => {
           : (project.image_dark || project.image || project.image_light);
 
         return (
-          <div className="aspect-video w-full overflow-hidden rounded-3xl bg-black/5 dark:bg-[#161c2e] border border-black/10 dark:border-[#232d4b] shadow-2xl">
+          <div className="aspect-video w-full overflow-hidden rounded-xl bg-slate-100 dark:bg-[#161c2e] border border-slate-200 dark:border-white/[0.08] shadow-lg dark:shadow-2xl">
             {activeImage && (
               <img
                 key={activeImage}
@@ -98,9 +100,9 @@ export const ProjectDetails: React.FC = () => {
       })()}
 
       {/* Tech Stack Breakdown */}
-      <div className="rounded-2xl bg-white/95 dark:bg-[#0c0e1d]/70 border border-black/10 dark:border-white/[0.07] p-6 space-y-3 backdrop-blur-xl shadow-xl">
+      <div className="rounded-xl bg-white/95 dark:bg-[#12182b]/90 border border-slate-200 dark:border-white/[0.10] p-6 space-y-3 shadow-sm dark:shadow-xl">
         <h2 className="text-xs font-mono uppercase tracking-wider text-slate-600 dark:text-slate-400">
-          Technologies & Tools Used
+          Technologies &amp; Tools Used
         </h2>
         <div className="flex flex-wrap gap-2 pt-1">
           {project.tech_stack.map((tech) => (

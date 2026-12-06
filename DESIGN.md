@@ -8,8 +8,8 @@ This document defines the visual language of the portfolio so every update looks
 
 | Role | Light Mode | Dark Mode (Default) | Notes |
 | :--- | :--- | :--- | :--- |
-| **Page Canvas** | `#f8fafc` (`bg-slate-50`) | `#070913` | Subtle indigo dot-grid (`28px` pitch) in `src/index.css`. |
-| **Card / Surface** | `rgba(255,255,255,0.95)` | `rgba(12,14,29,0.70)`–`0.95` | Clean `1px` border (`border-black/10 dark:border-white/[0.08]`). |
+| **Page Canvas** | `#f8fafc` (`bg-slate-50`) | `#0b1020` | Subtle indigo dot-grid (`28px` pitch) in `src/index.css`. |
+| **Card / Surface** | `rgba(255,255,255,0.95)` | `#12182b` (`0.90`–`0.95`) | Clean `1px` border (`border-slate-200 dark:border-white/[0.10]`). |
 | **Primary Text** | `#0f172a` (`slate-900`) | `#ffffff` / `#e2e8f0` | High contrast; never low-contrast gray on light cards. |
 | **Secondary Text** | `#475569` (`slate-600`) | `#94a3b8` (`slate-400`) | Concise, scannable descriptions. |
 | **Primary Accent** | `#4f46e5` (`indigo-600`) | `#6366f1` / `#818cf8` | Use for key interactive states, links, and active pills. |
@@ -23,7 +23,7 @@ This document defines the visual language of the portfolio so every update looks
 
 ## 2. Typography & Voice
 
-- **Display (`h1`–`h3`)**: `Urbanist` with tight tracking (`-0.02em`). Short, punchy titles (2–5 words).
+- **Display (`h1`–`h3`)**: `Geist` (`font-bold` / `font-extrabold`, weight `700`–`800`) with tight tracking (`-0.03em`). Short, punchy titles (2–5 words).
 - **Body**: `Inter` (`-0.01em`), concise sentences—prefer 1–2 crisp lines over marketing paragraphs.
 - **Technical Metadata / Tags / Code**: `Fira Code` (`font-mono`), `10px–12px`, uppercase tracking for micro-labels (`EDUCATION`, `TARGET ROLE`, category pills).
 
@@ -36,7 +36,7 @@ This document defines the visual language of the portfolio so every update looks
 ## 3. Layout & Composition Rules
 
 - **Vary section rhythm**: Avoid repeating identical 3-column icon-card grids. Mix asymmetric hero + code block, compact bento highlights (e.g., `About`), clean media-first project cards (`FeaturedProjects`), timeline/journey entries, and focused contact actions.
-- **Whitespace & Containment**: Keep generous padding (`p-4 sm:p-6`), consistent radii (`rounded-2xl` / `rounded-3xl`), and clean visual alignment.
+- **Whitespace & Containment**: Keep generous padding (`p-4 sm:p-6`), crisp concentric corner radii (`rounded-xl` for outer cards/containers, `rounded-lg` for nested cards/buttons/inputs/thumbnails, `rounded-md` for chips/tags), and clean visual alignment. Avoid oversized `rounded-3xl` bubbly cards and repetitive `rounded-full` section eyebrow pills.
 - **Mobile Readability**:
   - Do not squeeze long strings into single-line `truncate` blocks on 2-column mobile grids; shorten the mobile phrasing or allow clean wrapping.
   - Keep modal toolbars single-row where possible by hiding secondary labels on `xs`/`sm` while preserving clear icons.

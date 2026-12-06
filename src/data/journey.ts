@@ -3,58 +3,58 @@ import type { Milestone } from "../types/journey";
 export const journeyMilestones: Milestone[] = [
     {
         id: 'cpp-foundations',
-        year: 'Step 1',
-        title: 'C++ / Java',
-        subtitle: 'Foundations',
-        description: 'Programming basics and OOP projects',
+        year: '01',
+        title: 'C++ & Java',
+        subtitle: 'CS Foundations',
+        description: 'Programming fundamentals and OOP coursework',
         tech_stack: ['C++', 'Java', 'OOP']
     },
     {
         id: 'web-dev-basics',
-        year: 'Step 2',
-        title: 'Web Development',
-        subtitle: 'Frontend + Login',
-        description: 'HTML, CSS, Simulator, DOM, UI/UX',
-        tech_stack: ['HTML', 'CSS', 'DOM', 'UI/UX']
+        year: '02',
+        title: 'HTML, CSS & JS',
+        subtitle: 'Web Fundamentals',
+        description: 'DOM scripting, Canvas simulations, and responsive layouts',
+        tech_stack: ['HTML', 'CSS', 'JavaScript']
     },
     {
         id: 'react-firebase-era',
-        year: 'Step 3',
-        title: 'React + Firebase',
-        subtitle: 'Dynamic Apps',
-        description: 'Develop web applications',
+        year: '03',
+        title: 'React & Firebase',
+        subtitle: 'Frontend Apps',
+        description: 'Component-driven UIs with Auth and Firestore',
         tech_stack: ['React', 'Firebase']
     },
     {
         id: 'mern-stack-era',
-        year: 'Step 4',
+        year: '04',
         title: 'MERN Stack',
-        subtitle: 'Full Stack',
-        description: 'Building product web solutions',
+        subtitle: 'Full-Stack Web',
+        description: 'REST APIs and persistent apps with MongoDB & Node.js',
         tech_stack: ['MongoDB', 'Express', 'React', 'Node']
     },
     {
         id: 'react-native-era',
-        year: 'Step 5',
+        year: '05',
         title: 'React Native',
-        subtitle: 'Mobile Development',
-        description: 'Cross platform mobile applications',
+        subtitle: 'Cross-Platform',
+        description: 'Android apps built with Expo and native device APIs',
         tech_stack: ['React Native', 'Expo']
     },
     {
-        id: 'ai-fullstack-era',
-        year: 'Step 6',
-        title: 'AI & LLMs',
-        subtitle: 'Smart Systems',
-        description: 'LLM integrations, AI APIs, and automation',
-        tech_stack: ['Groq API', 'LLMs', 'Prompt Eng']
+        id: 'flutter-systems-era',
+        year: '06',
+        title: 'Flutter & Dart',
+        subtitle: 'Mobile Systems',
+        description: 'Offline-first SQLite storage and media utilities',
+        tech_stack: ['Flutter', 'Dart', 'SQLite']
     },
     {
-        id: 'flutter-systems-era',
-        year: 'Step 7',
-        title: 'Flutter / Systems',
-        subtitle: 'Performance',
-        description: 'High performance mobile applications',
-        tech_stack: ['Flutter', 'Dart', 'Systems']
+        id: 'fastapi-ai-era',
+        year: '07',
+        title: 'FastAPI & Angular',
+        subtitle: 'AI & Full-Stack',
+        description: 'Scikit-Learn, SymPy, Supabase, and Groq LLM systems',
+        tech_stack: ['FastAPI', 'Angular', 'Supabase', 'Groq AI']
     }
 ];

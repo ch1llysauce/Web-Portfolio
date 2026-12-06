@@ -10,6 +10,9 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({ children, className 
     const domRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
+        const currentRef = domRef.current;
+        if (!currentRef) return;
+
         const observer = new IntersectionObserver(
             (entries) => {
                 entries.forEach((entry) => {
@@ -17,30 +20,25 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({ children, className 
                 });
             },
             {
-                threshold: 0.1, // Trigger when 10% of element is in viewport
-                rootMargin: '0px 0px -30px 0px',
+                threshold: 0.04,
+                rootMargin: '0px 0px -16px 0px',
             }
         );
 
-        const currentRef = domRef.current;
-        if (currentRef) {
-            observer.observe(currentRef);
-        }
+        observer.observe(currentRef);
 
         return () => {
-            if (currentRef) {
-                observer.unobserve(currentRef);
-            }
+            observer.disconnect();
         };
     }, []);
 
     return (
         <div
             ref={domRef}
-            className={`transition-all duration-500 ease-out transform ${
+            className={`transition-all duration-300 ease-out ${
                 isVisible
-                    ? 'opacity-100 translate-y-0 scale-100'
-                    : 'opacity-0 translate-y-6 scale-[0.98] pointer-events-none'
+                    ? 'opacity-100 translate-y-0'
+                    : 'opacity-0 translate-y-4'
             } ${className}`}
         >
             {children}

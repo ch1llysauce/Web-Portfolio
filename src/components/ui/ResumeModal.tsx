@@ -20,14 +20,6 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
     const [fitMode, setFitMode] = useState<'width' | 'page'>('page');
     const [zoom, setZoom] = useState<number>(100);
 
-    // Reset settings when modal opens
-    useEffect(() => {
-        if (isOpen) {
-            setFitMode('page');
-            setZoom(100);
-        }
-    }, [isOpen]);
-
     // Lock background scroll and handle Escape key press
     useEffect(() => {
         if (!isOpen) return;
@@ -48,7 +40,12 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
     }, [isOpen, onClose]);
 
     return (
-        <AnimatePresence>
+        <AnimatePresence
+            onExitComplete={() => {
+                setFitMode('page');
+                setZoom(100);
+            }}
+        >
             {isOpen && (
                 <div className="fixed inset-0 z-[120] flex items-center justify-center p-1 sm:p-5 sm:pb-8">
                     {/* Frosted Glass Backdrop (Adapts to Light & Dark Mode) */}
@@ -68,16 +65,16 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.94, y: 10 }}
                         transition={{ type: 'spring', damping: 26, stiffness: 350 }}
-                        className="relative z-10 w-full max-w-4xl h-auto max-h-[92dvh] sm:h-[92dvh] sm:max-h-[900px] bg-white/95 dark:bg-[#0c0e1d]/95 border border-slate-200 dark:border-white/15 rounded-2xl sm:rounded-3xl shadow-2xl shadow-slate-900/20 dark:shadow-black/80 flex flex-col overflow-hidden backdrop-blur-2xl transition-colors"
+                        className="relative z-10 w-full max-w-4xl h-auto max-h-[92dvh] sm:h-[92dvh] sm:max-h-[900px] bg-white/95 dark:bg-[#12182b]/95 border border-slate-200 dark:border-white/15 rounded-xl sm:rounded-2xl shadow-2xl shadow-slate-900/20 dark:shadow-black/80 flex flex-col overflow-hidden backdrop-blur-2xl transition-colors"
                     >
                         {/* Modal Header Toolbar */}
-                        <div className="flex items-center justify-between px-3 sm:px-6 py-2.5 sm:py-3 bg-slate-100/90 dark:bg-[#080a16]/90 border-b border-slate-200 dark:border-white/10 shrink-0">
+                        <div className="flex items-center justify-between px-3 sm:px-6 py-2.5 sm:py-3 bg-slate-100/90 dark:bg-[#0f1424]/90 border-b border-slate-200 dark:border-white/10 shrink-0">
                             <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
-                                <div className="p-1.5 sm:p-2 rounded-xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-600 dark:text-indigo-400 shrink-0">
+                                <div className="p-1.5 sm:p-2 rounded-lg bg-indigo-500/15 border border-indigo-500/30 text-indigo-600 dark:text-indigo-400 shrink-0">
                                     <FileText className="w-4 h-4 sm:w-5 sm:h-5" />
                                 </div>
                                 <div className="min-w-0">
-                                    <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white tracking-wide truncate" style={{ fontFamily: "'Urbanist', sans-serif" }}>
+                                    <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white tracking-wide truncate" style={{ fontFamily: "'Geist', sans-serif" }}>
                                         Chilldon Paul Carreon - Résumé
                                     </h3>
                                     <p className="text-[10px] font-mono text-slate-500 dark:text-slate-400 hidden sm:block">
@@ -99,7 +96,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
                                             setZoom(100);
                                         }
                                     }}
-                                    className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-medium transition-all cursor-pointer border ${
+                                    className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer border ${
                                         fitMode === 'page'
                                             ? 'bg-indigo-500/10 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 border-indigo-500/30 dark:border-indigo-500/40'
                                             : 'bg-black/5 dark:bg-white/5 text-slate-700 dark:text-slate-300 border-black/10 dark:border-white/10 hover:bg-black/10 dark:hover:bg-white/10'
@@ -121,10 +118,10 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
 
                                 {/* Zoom Controls (Mobile & Desktop) */}
                                 {fitMode === 'width' && (
-                                    <div className="flex items-center bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-xl p-0.5 text-xs text-slate-700 dark:text-slate-300">
+                                    <div className="flex items-center bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-lg p-0.5 text-xs text-slate-700 dark:text-slate-300">
                                         <button
                                             onClick={() => setZoom((prev) => Math.max(85, prev - 5))}
-                                            className="p-1 sm:p-1.5 hover:text-slate-900 dark:hover:text-white hover:bg-black/10 dark:hover:bg-white/10 rounded-lg transition-colors cursor-pointer"
+                                            className="p-1 sm:p-1.5 hover:text-slate-900 dark:hover:text-white hover:bg-black/10 dark:hover:bg-white/10 rounded-md transition-colors cursor-pointer"
                                             title="Zoom Out"
                                             aria-label="Zoom Out"
                                         >
@@ -135,7 +132,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
                                         </span>
                                         <button
                                             onClick={() => setZoom((prev) => Math.min(125, prev + 5))}
-                                            className="p-1 sm:p-1.5 hover:text-slate-900 dark:hover:text-white hover:bg-black/10 dark:hover:bg-white/10 rounded-lg transition-colors cursor-pointer"
+                                            className="p-1 sm:p-1.5 hover:text-slate-900 dark:hover:text-white hover:bg-black/10 dark:hover:bg-white/10 rounded-md transition-colors cursor-pointer"
                                             title="Zoom In"
                                             aria-label="Zoom In"
                                         >
@@ -149,7 +146,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
                                     href={resumeUrl}
                                     download={fileName}
                                     onClick={(e) => e.stopPropagation()}
-                                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:opacity-95 shadow-md shadow-indigo-500/30 active:scale-95 transition-all cursor-pointer"
+                                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 sm:px-4 sm:py-2 rounded-lg text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-400 shadow-sm shadow-indigo-600/20 active:scale-[0.98] transition-all cursor-pointer"
                                     title="Download PDF File"
                                 >
                                     <Download className="w-3.5 h-3.5" />
@@ -162,7 +159,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
                                         e.stopPropagation();
                                         onClose();
                                     }}
-                                    className="p-1.5 sm:p-2 rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-black/10 dark:hover:bg-white/10 transition-colors focus:outline-none cursor-pointer"
+                                    className="p-1.5 sm:p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-black/10 dark:hover:bg-white/10 transition-colors focus:outline-none cursor-pointer"
                                     title="Close (Esc)"
                                     aria-label="Close modal"
                                 >
@@ -173,7 +170,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
 
                         {/* Modal Body: High-Resolution Image Viewer */}
                         <div
-                            className={`relative flex-1 w-full h-full bg-slate-200/80 dark:bg-[#05060d] overflow-auto p-3 sm:p-6 overscroll-contain transition-colors ${
+                            className={`relative flex-1 w-full h-full bg-slate-200/80 dark:bg-[#090d1a] overflow-auto p-3 sm:p-6 overscroll-contain transition-colors ${
                                 fitMode === 'page' ? 'flex items-center justify-center' : 'flex items-start justify-center'
                             }`}
                         >
@@ -189,8 +186,8 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
                                 >
                                     <img
                                         src={previewImageUrl}
-                                        alt="Chilldon Paul Carreon — Official Resume Preview"
-                                        className="max-w-full max-h-full h-auto w-auto object-contain rounded-lg sm:rounded-xl shadow-2xl shadow-slate-900/20 dark:shadow-black/90 border border-slate-300 dark:border-slate-700/40 select-none bg-white cursor-pointer active:scale-98 transition-transform"
+                                        alt="Chilldon Paul Carreon - Official Resume Preview"
+                                        className="max-w-full max-h-full h-auto w-auto object-contain rounded-md sm:rounded-lg shadow-2xl shadow-slate-900/20 dark:shadow-black/90 border border-slate-300 dark:border-slate-700/40 select-none bg-white cursor-pointer active:scale-98 transition-transform"
                                         loading="eager"
                                     />
                                 </div>
@@ -211,8 +208,8 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
                                         >
                                             <img
                                                 src={previewImageUrl}
-                                                alt="Chilldon Paul Carreon — Official Resume Preview"
-                                                className="w-full h-auto rounded-lg sm:rounded-xl shadow-2xl shadow-slate-900/20 dark:shadow-black/90 border border-slate-300 dark:border-slate-700/40 select-none bg-white"
+                                                alt="Chilldon Paul Carreon - Official Resume Preview"
+                                                className="w-full h-auto rounded-md sm:rounded-lg shadow-2xl shadow-slate-900/20 dark:shadow-black/90 border border-slate-300 dark:border-slate-700/40 select-none bg-white"
                                                 loading="eager"
                                             />
                                         </div>
@@ -222,7 +219,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
                         </div>
 
                         {/* Bottom Footer Info Bar */}
-                        <div className="px-3 sm:px-4 py-2 bg-slate-100/90 dark:bg-[#080a16]/90 border-t border-slate-200 dark:border-white/10 flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 shrink-0">
+                        <div className="px-3 sm:px-4 py-2 bg-slate-100/90 dark:bg-[#0f1424]/90 border-t border-slate-200 dark:border-white/10 flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 shrink-0">
                             <button
                                 onClick={(e) => {
                                     e.stopPropagation();

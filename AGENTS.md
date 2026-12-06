@@ -15,10 +15,10 @@ This portfolio belongs to **Chilldon Paul Carreon** (`Chilly` / `Chilly.dev` / `
    - Write concrete, verifiable statements about real projects, architectures, coursework, and tools.
    - **Banned phrases**: *"Elevate your digital presence"*, *"Crafting seamless experiences"*, *"Passionate innovator"*, *"Pushing the boundaries"*, *"Cutting-edge solutions"*, *"Next-gen"*, or empty marketing filler.
    - **Never fabricate** metrics, client counts, fake testimonials, fake awards, or placeholder text.
-   - **No emoji spam** in UI headings, section titles, badges, or bullet points; use crisp `lucide-react` icons sparingly where functional.
+   - **No emoji spam or em dashes (`—`)** in UI headings, section titles, badges, prose, or bullet points; use commas, periods, or crisp `lucide-react` icons sparingly where functional.
 
 2. **Intentional Visual Craft (See [DESIGN.md](DESIGN.md))**
-   - Maintain a **dark-first** (`#070913`) and **light** (`#f8fafc`) editorial-tech aesthetic with disciplined indigo (`#6366f1`) primary accents.
+   - Maintain a **dark-first** (`#0b1020`) and **light** (`#f8fafc`) editorial-tech aesthetic with disciplined indigo (`#6366f1`) primary accents.
    - **Avoid AI template clichés**:
      - Do not put glowing neon purple/pink gradients on every card border, badge, and CTA at once.
      - Do not generate repetitive 3-column "icon in a colored circle + title + 2-line blurb" sections back-to-back.
