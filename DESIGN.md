@@ -8,12 +8,12 @@ This document defines the visual language of the portfolio so every update looks
 
 | Role | Light Mode | Dark Mode (Default) | Notes |
 | :--- | :--- | :--- | :--- |
-| **Page Canvas** | `#f8fafc` (`bg-slate-50`) | `#0b1020` | Subtle indigo dot-grid (`28px` pitch) in `src/index.css`. |
+| **Page Canvas** | `#f8fafc` (`bg-slate-50`) | `#0b1020` | Subtle dot-grid (`28px` pitch) in `src/index.css`. |
 | **Card / Surface** | `rgba(255,255,255,0.95)` | `#12182b` (`0.90`–`0.95`) | Clean `1px` border (`border-slate-200 dark:border-white/[0.10]`). |
 | **Primary Text** | `#0f172a` (`slate-900`) | `#ffffff` / `#e2e8f0` | High contrast; never low-contrast gray on light cards. |
 | **Secondary Text** | `#475569` (`slate-600`) | `#94a3b8` (`slate-400`) | Concise, scannable descriptions. |
-| **Primary Accent** | `#4f46e5` (`indigo-600`) | `#6366f1` / `#818cf8` | Use for key interactive states, links, and active pills. |
-| **Gradient Budget** | Max 1 primary CTA per viewport | Max 1 primary CTA per viewport | `blue-600 -> indigo-600 -> purple-600` is reserved for primary action buttons/key display words—never every border or badge. |
+| **Primary Accent** | `#0284c7` (`sky-600`) | `#38bdf8` / `#22d3ee` (`sky-400` / `cyan-400`) | Use for key interactive states, links, and active pills. |
+| **Gradient Budget** | Max 1 primary CTA per viewport | Max 1 primary CTA per viewport | Reserved strictly for the `<C/>` logo mark; keep buttons crisp solid `sky-600`. |
 
 ### Ambient Glows
 - The global canvas in `src/App.tsx` already provides soft radial ambient glows.
@@ -55,7 +55,7 @@ This document defines the visual language of the portfolio so every update looks
 | AI Slop Signal | Why It Fails | Chilly Portfolio Standard |
 | :--- | :--- | :--- |
 | *"Revolutionizing full-stack synergy with AI"* | Sounds synthetic and generic | *"AI-powered math solver with step-by-step hints using Groq AI and MERN"* |
-| Gradient border + rainbow glow on every card | Visually noisy, dated template look | Subtle `border-black/10 dark:border-white/[0.08]` with clean `hover:border-indigo-500` |
+| Gradient border + rainbow glow on every card | Visually noisy, dated template look | Subtle `border-slate-200 dark:border-white/[0.10]` with clean `hover:border-sky-500/50` |
 | Fake stats (`50+ Clients`, `99% Uptime`) | Immediately reads as fabricated | Real academic/project milestones (GWA, Dean's Lister, shipped apps & repos) |
 | Generic 3-col icon-circle feature grid | Cookie-cutter SaaS layout | Media-first `ProjectCard` with real theme-aware screenshots + live links |
 | Hardcoded dark styles only | Breaks Light Mode readability | Explicit paired Light + Dark Tailwind classes tested in both themes |

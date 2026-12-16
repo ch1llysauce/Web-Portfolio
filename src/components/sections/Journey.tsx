@@ -18,7 +18,7 @@ export const Journey: React.FC = () => {
         <section id="journey" className="scroll-mt-24 space-y-6">
             {/* Section Tag */}
             <div className="flex items-center gap-2">
-                <span className="px-2.5 py-1 rounded-md text-[11px] font-mono font-medium tracking-widest bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 uppercase">
+                <span className="px-2.5 py-1 rounded-md text-[11px] font-mono font-medium tracking-widest bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20 uppercase">
                     04 · Development Journey
                 </span>
             </div>
@@ -49,9 +49,9 @@ export const Journey: React.FC = () => {
                                         <div className="md:hidden absolute left-[19.5px] sm:left-[21.5px] top-[20px] sm:top-[22px] -bottom-6 w-px bg-slate-200 dark:bg-white/10 z-0 pointer-events-none" />
                                     )}
 
-                                    {/* Uniform Indigo Icon Node */}
-                                    <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white dark:bg-[#12182b] border border-slate-300 dark:border-white/15 group-hover:border-indigo-500 dark:group-hover:border-indigo-400 flex items-center justify-center shadow-xs transition-colors duration-200 shrink-0 relative z-20">
-                                        <Icon className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                                    {/* Uniform Ocean Blue Icon Node */}
+                                    <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white dark:bg-[#12182b] border border-slate-300 dark:border-white/15 group-hover:border-sky-500 dark:group-hover:border-sky-400 flex items-center justify-center shadow-xs transition-colors duration-200 shrink-0 relative z-20">
+                                        <Icon className="w-4 h-4 text-sky-600 dark:text-sky-400" />
                                     </div>
 
                                     {/* Info Text */}
@@ -59,7 +59,7 @@ export const Journey: React.FC = () => {
                                         <h4 className="text-xs font-bold text-slate-900 dark:text-white" style={{ fontFamily: "'Inter', sans-serif" }}>
                                             {item.title}
                                         </h4>
-                                        <p className="text-[11px] font-mono font-medium text-indigo-600 dark:text-indigo-400">
+                                        <p className="text-[11px] font-mono font-medium text-sky-600 dark:text-sky-400">
                                             {item.year} · {item.subtitle}
                                         </p>
                                         <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-snug pt-0.5">

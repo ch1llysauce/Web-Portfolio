@@ -14,11 +14,11 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'pwa-512x512.svg'],
       manifest: {
-        name: 'Chilly — Software Developer',
+        name: 'Chilly - Software Developer',
         short_name: 'Chilly.dev',
         description: 'Software Developer Portfolio of Chilly',
-        theme_color: '#070913',
-        background_color: '#070913',
+        theme_color: '#0b1020',
+        background_color: '#0b1020',
         display: 'standalone',
         orientation: 'portrait',
         icons: [

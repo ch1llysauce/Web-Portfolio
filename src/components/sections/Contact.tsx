@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Button } from '../ui/Button';
-import { Mail, Send, AlertCircle, ExternalLink } from 'lucide-react';
+import { Mail, Send, AlertCircle, ExternalLink, Copy, Check } from 'lucide-react';
 import { ScrollReveal } from '../ui/ScrollReveal';
 
 export const Contact: React.FC = () => {
@@ -11,6 +11,13 @@ export const Contact: React.FC = () => {
     const [submitted, setSubmitted] = useState(false);
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
     const [shakeKey, setShakeKey] = useState(0);
+    const [emailCopied, setEmailCopied] = useState(false);
+
+    const handleCopyEmail = () => {
+        navigator.clipboard?.writeText('cpccarreon@gmail.com');
+        setEmailCopied(true);
+        setTimeout(() => setEmailCopied(false), 1800);
+    };
 
     const validate = () => {
         const errors: { name?: string; email?: string; message?: string } = {};
@@ -94,7 +101,7 @@ export const Contact: React.FC = () => {
         <section id="contact" className="space-y-6 pb-0 md:pb-4">
             {/* Section Tag */}
             <div className="flex items-center gap-2">
-                <span className="px-2.5 py-1 rounded-md text-[11px] font-mono font-medium tracking-widest bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 uppercase">
+                <span className="px-2.5 py-1 rounded-md text-[11px] font-mono font-medium tracking-widest bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20 uppercase">
                     05 · Contact
                 </span>
             </div>
@@ -113,48 +120,76 @@ export const Contact: React.FC = () => {
                             </p>
 
                             <div className="space-y-2.5 sm:space-y-3 pt-1 sm:pt-2 text-xs sm:text-sm">
-                                {/* 1. Email */}
-                                <a
-                                    href="mailto:chillrigel05@gmail.com"
-                                    className="group flex items-center justify-between p-2.5 sm:p-3 rounded-lg bg-slate-50/80 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] hover:border-indigo-500/50 transition-colors duration-200"
-                                    title="Send an email"
-                                >
-                                    <div className="flex items-center gap-3 min-w-0">
-                                        <div className="p-2 rounded-md bg-indigo-500/10 border border-indigo-500/20 text-indigo-600 dark:text-indigo-400 shrink-0">
+                                {/* 1. Email + One-Click Copy */}
+                                <div className="group flex items-center justify-between gap-2 p-2.5 sm:p-3 rounded-lg bg-slate-50/80 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] hover:border-sky-500/50 transition-colors duration-200">
+                                    <a
+                                        href="mailto:cpccarreon@gmail.com"
+                                        className="flex items-center gap-3 min-w-0 flex-1"
+                                        title="Send an email"
+                                    >
+                                        <div className="p-2 rounded-md bg-sky-500/10 border border-sky-500/20 text-sky-600 dark:text-sky-400 shrink-0">
                                             <Mail className="w-4 h-4" />
                                         </div>
                                         <div className="min-w-0">
-                                            <p className="text-[10px] uppercase font-mono text-slate-500 tracking-wider">Email</p>
-                                            <p className="text-slate-800 dark:text-slate-200 font-medium group-hover:text-indigo-600 dark:group-hover:text-indigo-300 transition-colors truncate">
-                                                chillrigel05@gmail.com
+                                            <p className="text-[10px] font-semibold uppercase text-slate-500 tracking-wider">Email</p>
+                                            <p className="text-slate-800 dark:text-slate-200 font-medium group-hover:text-sky-600 dark:group-hover:text-sky-300 transition-colors truncate">
+                                                cpccarreon@gmail.com
                                             </p>
                                         </div>
+                                    </a>
+                                    <div className="flex items-center gap-1.5 shrink-0">
+                                        <button
+                                            type="button"
+                                            onClick={handleCopyEmail}
+                                            className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-medium bg-white dark:bg-white/[0.06] border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300 hover:border-sky-500/40 hover:text-sky-600 dark:hover:text-sky-300 transition-colors cursor-pointer shrink-0"
+                                            title="Copy email address"
+                                            aria-label="Copy email address"
+                                        >
+                                            {emailCopied ? (
+                                                <>
+                                                    <Check className="w-3 h-3 text-emerald-500" />
+                                                    <span className="text-emerald-600 dark:text-emerald-400">Copied</span>
+                                                </>
+                                            ) : (
+                                                <>
+                                                    <Copy className="w-3 h-3" />
+                                                    <span>Copy</span>
+                                                </>
+                                            )}
+                                        </button>
+                                        <a
+                                            href="mailto:cpccarreon@gmail.com"
+                                            className="p-1 text-slate-400 group-hover:text-sky-500 hover:text-sky-600 dark:hover:text-sky-300 transition-colors shrink-0"
+                                            title="Open email app"
+                                            aria-label="Open email app"
+                                        >
+                                            <ExternalLink className="w-3.5 h-3.5" />
+                                        </a>
                                     </div>
-                                    <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-indigo-500 transition-colors shrink-0 ml-2" />
-                                </a>
+                                </div>
 
                                 {/* 2. LinkedIn */}
                                 <a
                                     href="https://www.linkedin.com/in/chilldon-paul-carreon/"
                                     target="_blank"
                                     rel="noreferrer"
-                                    className="group flex items-center justify-between p-2.5 sm:p-3 rounded-lg bg-slate-50/80 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] hover:border-indigo-500/50 transition-colors duration-200"
+                                    className="group flex items-center justify-between p-2.5 sm:p-3 rounded-lg bg-slate-50/80 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] hover:border-sky-500/50 transition-colors duration-200"
                                     title="Connect on LinkedIn"
                                 >
                                     <div className="flex items-center gap-3 min-w-0">
-                                        <div className="p-2 rounded-md bg-indigo-500/10 border border-indigo-500/20 text-indigo-600 dark:text-indigo-400 shrink-0">
+                                        <div className="p-2 rounded-md bg-sky-500/10 border border-sky-500/20 text-sky-600 dark:text-sky-400 shrink-0">
                                             <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                                                 <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.25V10.9H6.46M7.86 6.72a1.47 1.47 0 1 0 0 2.94 1.47 1.47 0 0 0 0-2.94z" />
                                             </svg>
                                         </div>
                                         <div className="min-w-0">
-                                            <p className="text-[10px] uppercase font-mono text-slate-500 tracking-wider">LinkedIn</p>
-                                            <p className="text-slate-800 dark:text-slate-200 font-medium group-hover:text-indigo-600 dark:group-hover:text-indigo-300 transition-colors truncate">
+                                            <p className="text-[10px] font-semibold uppercase text-slate-500 tracking-wider">LinkedIn</p>
+                                            <p className="text-slate-800 dark:text-slate-200 font-medium group-hover:text-sky-600 dark:group-hover:text-sky-300 transition-colors truncate">
                                                 chilldon-paul-carreon
                                             </p>
                                         </div>
                                     </div>
-                                    <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-indigo-500 transition-colors shrink-0 ml-2" />
+                                    <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-sky-500 transition-colors shrink-0 ml-2" />
                                 </a>
 
                                 {/* 3. GitHub */}
@@ -162,23 +197,23 @@ export const Contact: React.FC = () => {
                                     href="https://github.com/ch1llysauce"
                                     target="_blank"
                                     rel="noreferrer"
-                                    className="group flex items-center justify-between p-2.5 sm:p-3 rounded-lg bg-slate-50/80 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] hover:border-indigo-500/50 transition-colors duration-200"
+                                    className="group flex items-center justify-between p-2.5 sm:p-3 rounded-lg bg-slate-50/80 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] hover:border-sky-500/50 transition-colors duration-200"
                                     title="View GitHub Repositories"
                                 >
                                     <div className="flex items-center gap-3 min-w-0">
-                                        <div className="p-2 rounded-md bg-indigo-500/10 border border-indigo-500/20 text-indigo-600 dark:text-indigo-400 shrink-0">
+                                        <div className="p-2 rounded-md bg-sky-500/10 border border-sky-500/20 text-sky-600 dark:text-sky-400 shrink-0">
                                             <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                                                 <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
                                             </svg>
                                         </div>
                                         <div className="min-w-0">
-                                            <p className="text-[10px] uppercase font-mono text-slate-500 tracking-wider">GitHub</p>
-                                            <p className="text-slate-800 dark:text-slate-200 font-medium group-hover:text-indigo-600 dark:group-hover:text-indigo-300 transition-colors truncate">
+                                            <p className="text-[10px] font-semibold uppercase text-slate-500 tracking-wider">GitHub</p>
+                                            <p className="text-slate-800 dark:text-slate-200 font-medium group-hover:text-sky-600 dark:group-hover:text-sky-300 transition-colors truncate">
                                                 github.com/ch1llysauce
                                             </p>
                                         </div>
                                     </div>
-                                    <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-indigo-500 transition-colors shrink-0 ml-2" />
+                                    <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-sky-500 transition-colors shrink-0 ml-2" />
                                 </a>
                             </div>
                         </div>
@@ -211,7 +246,7 @@ export const Contact: React.FC = () => {
                                 <div className="space-y-3 sm:space-y-3.5">
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
                                         <div>
-                                            <label className="block text-[11px] font-mono text-slate-600 dark:text-slate-400 mb-1 tracking-wider">Your Name *</label>
+                                            <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">Your Name *</label>
                                             <input
                                                 type="text"
                                                 placeholder="Enter your name"
@@ -220,18 +255,18 @@ export const Contact: React.FC = () => {
                                                 className={`w-full rounded-lg bg-white dark:bg-white/[0.03] border px-3.5 py-2 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none transition-colors ${
                                                     fieldErrors.name
                                                         ? 'border-rose-500 ring-1 ring-rose-500/30'
-                                                        : 'border-slate-300 dark:border-white/[0.08] focus:border-indigo-500'
+                                                        : 'border-slate-300 dark:border-white/[0.08] focus:border-sky-500'
                                                 }`}
                                             />
                                             {fieldErrors.name && (
-                                                <span className="flex items-center gap-1 text-[10px] text-rose-500 mt-1 font-mono">
+                                                <span className="flex items-center gap-1 text-[11px] text-rose-500 mt-1">
                                                     <AlertCircle className="w-3 h-3 flex-shrink-0" />
                                                     {fieldErrors.name}
                                                 </span>
                                             )}
                                         </div>
                                         <div>
-                                            <label className="block text-[11px] font-mono text-slate-600 dark:text-slate-400 mb-1 tracking-wider">Your Email *</label>
+                                            <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">Your Email *</label>
                                             <input
                                                 type="email"
                                                 placeholder="Enter your email"
@@ -240,11 +275,11 @@ export const Contact: React.FC = () => {
                                                 className={`w-full rounded-lg bg-white dark:bg-white/[0.03] border px-3.5 py-2 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none transition-colors ${
                                                     fieldErrors.email
                                                         ? 'border-rose-500 ring-1 ring-rose-500/30'
-                                                        : 'border-slate-300 dark:border-white/[0.08] focus:border-indigo-500'
+                                                        : 'border-slate-300 dark:border-white/[0.08] focus:border-sky-500'
                                                 }`}
                                             />
                                             {fieldErrors.email && (
-                                                <span className="flex items-center gap-1 text-[10px] text-rose-500 mt-1 font-mono">
+                                                <span className="flex items-center gap-1 text-[11px] text-rose-500 mt-1">
                                                     <AlertCircle className="w-3 h-3 flex-shrink-0" />
                                                     {fieldErrors.email}
                                                 </span>
@@ -252,17 +287,17 @@ export const Contact: React.FC = () => {
                                         </div>
                                     </div>
                                     <div>
-                                        <label className="block text-[11px] font-mono text-slate-600 dark:text-slate-400 mb-1 tracking-wider">Subject</label>
+                                        <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">Subject</label>
                                         <input
                                             type="text"
                                             placeholder="What is this about? (optional)"
                                             value={formData.subject}
                                             onChange={(e) => handleInputChange('subject', e.target.value)}
-                                            className="w-full rounded-lg bg-white dark:bg-white/[0.03] border border-slate-300 dark:border-white/[0.08] px-3.5 py-2 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors"
+                                            className="w-full rounded-lg bg-white dark:bg-white/[0.03] border border-slate-300 dark:border-white/[0.08] px-3.5 py-2 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-sky-500 transition-colors"
                                         />
                                     </div>
                                     <div>
-                                        <label className="block text-[11px] font-mono text-slate-600 dark:text-slate-400 mb-1 tracking-wider">Message *</label>
+                                        <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">Message *</label>
                                         <textarea
                                             rows={4}
                                             placeholder="Type your message here..."
@@ -271,11 +306,11 @@ export const Contact: React.FC = () => {
                                             className={`w-full rounded-lg bg-white dark:bg-white/[0.03] border px-3.5 py-2 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none transition-colors resize-none ${
                                                 fieldErrors.message
                                                     ? 'border-rose-500 ring-1 ring-rose-500/30'
-                                                    : 'border-slate-300 dark:border-white/[0.08] focus:border-indigo-500'
+                                                    : 'border-slate-300 dark:border-white/[0.08] focus:border-sky-500'
                                             }`}
                                         />
                                         {fieldErrors.message && (
-                                            <span className="flex items-center gap-1 text-[10px] text-rose-500 mt-1 font-mono">
+                                            <span className="flex items-center gap-1 text-[11px] text-rose-500 mt-1">
                                                 <AlertCircle className="w-3 h-3 flex-shrink-0" />
                                                 {fieldErrors.message}
                                             </span>
@@ -312,7 +347,7 @@ export const Contact: React.FC = () => {
                     <div className="rounded-xl bg-white/95 dark:bg-[#12182b]/90 border border-slate-200 dark:border-white/[0.10] p-4 sm:p-5 shadow-sm dark:shadow-xl space-y-3.5">
                         <div className="flex items-center gap-2">
                             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                            <span className="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider font-mono">
+                            <span className="text-xs font-semibold text-slate-900 dark:text-white uppercase tracking-wider">
                                 Availability
                             </span>
                         </div>
@@ -320,8 +355,8 @@ export const Contact: React.FC = () => {
                             <div className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400">Open to Opportunities</div>
                             <div className="text-[10px] text-slate-600 dark:text-slate-400">Internships, junior full-time, part-time, or freelance roles.</div>
                         </div>
-                        <div className="p-3 rounded-lg bg-indigo-500/5 border border-indigo-500/20 space-y-1">
-                            <div className="text-[11px] font-bold text-indigo-700 dark:text-indigo-400">Location &amp; Setup</div>
+                        <div className="p-3 rounded-lg bg-sky-500/5 border border-sky-500/20 space-y-1">
+                            <div className="text-[11px] font-bold text-sky-700 dark:text-sky-400">Location &amp; Setup</div>
                             <div className="text-[10px] text-slate-600 dark:text-slate-400">Quezon City, Metro Manila · On-site, Hybrid, or Remote.</div>
                         </div>
                     </div>

@@ -8,7 +8,7 @@ export const About: React.FC = () => {
             <div className="space-y-4 h-full flex flex-col justify-between">
                 {/* Section Tag */}
                 <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-1 rounded-md text-[11px] font-mono font-medium tracking-widest bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 uppercase">
+                    <span className="px-2.5 py-1 rounded-md text-[11px] font-mono font-medium tracking-widest bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20 uppercase">
                         01 · About Me
                     </span>
                 </div>
@@ -28,7 +28,7 @@ export const About: React.FC = () => {
                                         if (fallback) fallback.classList.remove('hidden');
                                     }}
                                 />
-                                <div className="hidden flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+                                <div className="hidden flex items-center justify-center text-sky-600 dark:text-sky-400">
                                     <Code2 className="w-8 h-8 sm:w-10 sm:h-10" />
                                 </div>
                             </div>
@@ -58,11 +58,11 @@ export const About: React.FC = () => {
                     <div className="grid grid-cols-2 gap-2 sm:gap-2.5 pt-3 border-t border-slate-200 dark:border-white/[0.06]">
                         {/* 1. Education */}
                         <div className="rounded-lg bg-slate-50/80 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.08] p-2 sm:p-2.5 flex items-start gap-2 sm:gap-2.5">
-                            <div className="p-1.5 rounded-md bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5">
+                            <div className="p-1.5 rounded-md bg-sky-500/10 text-sky-600 dark:text-sky-400 shrink-0 mt-0.5">
                                 <GraduationCap className="w-3.5 h-3.5" />
                             </div>
                             <div className="space-y-0.5 min-w-0">
-                                <div className="text-[9px] font-mono uppercase tracking-wider text-slate-500">Education</div>
+                                <div className="text-[10px] font-medium uppercase tracking-wider text-slate-500">Education</div>
                                 <div className="text-[11px] sm:text-xs font-bold text-slate-900 dark:text-white leading-tight">BS Computer Science</div>
                                 <div className="text-[10px] text-slate-500 dark:text-slate-400">TIP QC · 4th Year</div>
                             </div>
@@ -70,11 +70,11 @@ export const About: React.FC = () => {
 
                         {/* 2. Location */}
                         <div className="rounded-lg bg-slate-50/80 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.08] p-2 sm:p-2.5 flex items-start gap-2 sm:gap-2.5">
-                            <div className="p-1.5 rounded-md bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5">
+                            <div className="p-1.5 rounded-md bg-sky-500/10 text-sky-600 dark:text-sky-400 shrink-0 mt-0.5">
                                 <MapPin className="w-3.5 h-3.5" />
                             </div>
                             <div className="space-y-0.5 min-w-0">
-                                <div className="text-[9px] font-mono uppercase tracking-wider text-slate-500">Location</div>
+                                <div className="text-[10px] font-medium uppercase tracking-wider text-slate-500">Location</div>
                                 <div className="text-[11px] sm:text-xs font-bold text-slate-900 dark:text-white leading-tight">Quezon City, PH</div>
                                 <div className="text-[10px] text-slate-500 dark:text-slate-400">On-site · Hybrid · Remote</div>
                             </div>
@@ -82,11 +82,11 @@ export const About: React.FC = () => {
 
                         {/* 3. Target Role */}
                         <div className="rounded-lg bg-slate-50/80 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.08] p-2 sm:p-2.5 flex items-start gap-2 sm:gap-2.5">
-                            <div className="p-1.5 rounded-md bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5">
+                            <div className="p-1.5 rounded-md bg-sky-500/10 text-sky-600 dark:text-sky-400 shrink-0 mt-0.5">
                                 <Briefcase className="w-3.5 h-3.5" />
                             </div>
                             <div className="space-y-0.5 min-w-0">
-                                <div className="text-[9px] font-mono uppercase tracking-wider text-slate-500">Target Role</div>
+                                <div className="text-[10px] font-medium uppercase tracking-wider text-slate-500">Target Role</div>
                                 <div className="text-[11px] sm:text-xs font-bold text-slate-900 dark:text-white leading-tight">Software Developer</div>
                                 <div className="text-[10px] text-slate-500 dark:text-slate-400">Full-Stack &amp; Mobile</div>
                             </div>
@@ -94,11 +94,11 @@ export const About: React.FC = () => {
 
                         {/* 4. Core Stack */}
                         <div className="rounded-lg bg-slate-50/80 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.08] p-2 sm:p-2.5 flex items-start gap-2 sm:gap-2.5">
-                            <div className="p-1.5 rounded-md bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5">
+                            <div className="p-1.5 rounded-md bg-sky-500/10 text-sky-600 dark:text-sky-400 shrink-0 mt-0.5">
                                 <Layers className="w-3.5 h-3.5" />
                             </div>
                             <div className="space-y-0.5 min-w-0">
-                                <div className="text-[9px] font-mono uppercase tracking-wider text-slate-500">Core Stack</div>
+                                <div className="text-[10px] font-medium uppercase tracking-wider text-slate-500">Core Stack</div>
                                 <div className="text-[11px] sm:text-xs font-bold text-slate-900 dark:text-white leading-tight">MERN &amp; Mobile</div>
                                 <div className="text-[10px] text-slate-500 dark:text-slate-400">React Native · Flutter · AI</div>
                             </div>

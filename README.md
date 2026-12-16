@@ -119,7 +119,7 @@ portfolio/
 **Chilldon Paul Carreon (Chilly)**
 - **GitHub:** [@ch1llysauce](https://github.com/ch1llysauce)
 - **LinkedIn:** [Chilldon Paul Carreon](https://www.linkedin.com/in/chilldon-paul-carreon/)
-- **Email:** [chillrigel05@gmail.com](mailto:chillrigel05@gmail.com)
+- **Email:** [cpccarreon@gmail.com](mailto:cpccarreon@gmail.com)
 
 ---
 

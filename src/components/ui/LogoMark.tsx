@@ -20,13 +20,13 @@ export const LogoMark: React.FC<{ className?: string; showWordmark?: boolean }> 
                     <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="0%">
                         {isDark ? (
                             <>
-                                <stop offset="0%" stopColor="#818cf8" />
-                                <stop offset="100%" stopColor="#38bdf8" />
+                                <stop offset="0%" stopColor="#38bdf8" />
+                                <stop offset="100%" stopColor="#22d3ee" />
                             </>
                         ) : (
                             <>
-                                <stop offset="0%" stopColor="#4f46e5" />
-                                <stop offset="100%" stopColor="#0284c7" />
+                                <stop offset="0%" stopColor="#0284c7" />
+                                <stop offset="100%" stopColor="#0891b2" />
                             </>
                         )}
                     </linearGradient>

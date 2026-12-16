@@ -13,14 +13,14 @@ export const Hero: React.FC = () => {
                             style={{ fontFamily: "'Geist', sans-serif" }}
                         >
                             Hi, I&apos;m{' '}
-                            <span className="text-indigo-600 dark:text-indigo-400">
+                            <span className="text-sky-600 dark:text-cyan-400">
                                 Chilly.
                             </span>
                             <br />
                             Software Developer.
                         </h1>
 
-                        <p className="text-xs font-mono font-medium text-slate-500 dark:text-slate-400 tracking-widest uppercase">
+                        <p className="text-xs font-medium text-slate-500 dark:text-slate-400 tracking-[0.14em] uppercase">
                             Full-Stack &nbsp;·&nbsp; Mobile &nbsp;·&nbsp; AI
                         </p>
                     </div>

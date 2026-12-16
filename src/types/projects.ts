@@ -7,6 +7,7 @@ export interface Project {
     tagline: string;
     category: ProjectCategory[];
     description: string;
+    highlights?: string[];
     tech_stack: string[];
     image?: string;
     image_light?: string;

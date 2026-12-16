@@ -14,7 +14,7 @@ export const ThemeToggle: React.FC<{ className?: string }> = ({ className = '' }
             className={`relative p-2 rounded-lg transition-all duration-200 cursor-pointer outline-none focus:outline-none select-none z-10 ${
                 isDark
                     ? 'bg-white/[0.04] border border-black/10 dark:border-white/10 text-amber-400 hover:text-amber-300 hover:bg-white/[0.08] hover:border-amber-400/30'
-                    : 'bg-slate-200/80 border border-slate-300 text-indigo-600 hover:text-indigo-700 hover:bg-slate-200 hover:border-indigo-400'
+                    : 'bg-slate-200/80 border border-slate-300 text-sky-600 hover:text-sky-700 hover:bg-slate-200 hover:border-sky-400'
             } ${className}`}
         >
             <div className="relative w-4 h-4 flex items-center justify-center pointer-events-none">

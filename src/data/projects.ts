@@ -8,6 +8,11 @@ export const projects: Project[] = [
         tagline: 'AI · COMPUTATION',
         category: ['ai', 'fullstack', 'web'],
         description: 'Computational math notebook and solver built with React, FastAPI, SymPy, and Groq AI, featuring symbolic verification, KaTeX rendering, and Plotly graphs.',
+        highlights: [
+            'Computational notebook workspace built with CodeMirror 6, KaTeX math rendering, and Plotly 2D/3D graphs.',
+            'Python FastAPI backend running SymPy, NumPy, and SciPy for symbolic equivalence checks and numerical verification.',
+            'Persistent notebooks and auth via Supabase PostgreSQL with Cloudflare Pages and Workers.'
+        ],
         tech_stack: ['React', 'FastAPI', 'SymPy'],
         image_light: '/projects/light/mathlab.png',
         image_dark: '/projects/dark/mathlab.png',
@@ -25,6 +30,11 @@ export const projects: Project[] = [
         tagline: 'AI · FULL-STACK',
         category: ['ai', 'fullstack', 'web'],
         description: 'Developer portfolio analyzer and skill-gap platform built with Angular, FastAPI, Scikit-Learn, NetworkX knowledge graphs, and Groq AI.',
+        highlights: [
+            '100-point portfolio health scoring paired with a Scikit-Learn TF-IDF and Logistic Regression domain classifier.',
+            'NetworkX knowledge graph covering 125+ technologies and a knapsack-based portfolio project optimizer.',
+            'Groq Llama 3 AI Career Coach, PDF resume parser, and async GitHub scanner powered by FastAPI and Supabase.'
+        ],
         tech_stack: ['Angular', 'FastAPI', 'Groq AI'],
         image_light: '/projects/light/portfolioiq.png',
         image_dark: '/projects/dark/portfolioiq.png',
@@ -42,6 +52,10 @@ export const projects: Project[] = [
         tagline: 'MOBILE · FLUTTER',
         category: ['mobile'],
         description: 'Centralized media automation and video processing Android app with background rendering and offline SQLite caching.',
+        highlights: [
+            'Local-first Android multimedia app built with Flutter, Riverpod state management, and Drift SQLite storage.',
+            'Unifies a download manager, local file scanner, music player, and video player in one offline-capable library.'
+        ],
         tech_stack: ['Flutter', 'Dart', 'SQLite'],
         image_light: '/projects/light/mediahub.png',
         image_dark: '/projects/dark/mediahub.png',
@@ -59,6 +73,11 @@ export const projects: Project[] = [
         tagline: 'AI · FULL-STACK',
         category: ['ai', 'fullstack', 'mobile', 'web'],
         description: 'AI-powered math learning platform with step-by-step problem solving, hints via Groq AI, and progress tracking.',
+        highlights: [
+            'Unified Node.js and Express 5 REST API serving both a React 19 web client and an Expo React Native mobile app.',
+            '9-question diagnostic placement test across Algebra, Geometry, and Trigonometry with KaTeX math rendering.',
+            'Groq-powered AI math tutor alongside JWT, Google OAuth 2.0, TOTP 2FA, and session management.'
+        ],
         tech_stack: ['MERN Stack', 'React Native', 'Groq AI'],
         image_light: '/projects/light/mathmentor.png',
         image_dark: '/projects/dark/mathmentor.png',

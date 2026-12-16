@@ -100,7 +100,7 @@ export const TechStack: React.FC = () => {
         <div id="skills" className="scroll-mt-24 space-y-4 h-full flex flex-col justify-between">
             {/* Section Tag */}
             <div className="flex items-center gap-2">
-                <span className="px-2.5 py-1 rounded-md text-[11px] font-mono font-medium tracking-widest bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 uppercase">
+                <span className="px-2.5 py-1 rounded-md text-[11px] font-mono font-medium tracking-widest bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20 uppercase">
                     02 · Tech Stack
                 </span>
             </div>
@@ -109,8 +109,8 @@ export const TechStack: React.FC = () => {
             <div className="grid grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-3 flex-grow">
                 {stackData.map((item) => (
                     <ScrollReveal key={item.title} className="h-full">
-                        <div className="rounded-xl bg-white/95 dark:bg-[#12182b]/90 border border-slate-200 dark:border-white/[0.10] p-3 sm:p-4 flex flex-col gap-2.5 shadow-sm dark:shadow-xl hover:border-indigo-500/40 transition-colors duration-200 h-full">
-                            <h3 className="text-[10px] sm:text-[11px] font-bold text-slate-500 dark:text-slate-400 tracking-wider uppercase font-mono">
+                        <div className="rounded-xl bg-white/95 dark:bg-[#12182b]/90 border border-slate-200 dark:border-white/[0.10] p-3 sm:p-4 flex flex-col gap-2.5 shadow-sm dark:shadow-xl hover:border-sky-500/40 transition-colors duration-200 h-full">
+                            <h3 className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 tracking-wider uppercase">
                                 {item.title}
                             </h3>
 

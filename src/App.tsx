@@ -11,7 +11,7 @@ export function App() {
     return (
         <ThemeProvider>
             <BrowserRouter>
-                <div className="min-h-screen bg-slate-50 dark:bg-[#0b1020] text-slate-800 dark:text-slate-200 flex flex-col font-sans selection:bg-indigo-600 selection:text-white relative overflow-x-hidden">
+                <div className="min-h-screen bg-transparent text-slate-800 dark:text-slate-200 flex flex-col font-sans selection:bg-sky-600 selection:text-white relative overflow-x-hidden">
                     <div className="relative z-10 flex flex-col flex-grow">
                         <LoadingScreen />
                         <Navbar />
