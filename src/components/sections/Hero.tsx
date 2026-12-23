@@ -33,7 +33,17 @@ export const Hero: React.FC = () => {
 
                     {/* Primary & Secondary CTAs */}
                     <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
-                        <Button variant="primary" size="md" href="#projects">
+                        <Button
+                            variant="primary"
+                            size="md"
+                            onClick={() => {
+                                const el = document.getElementById('projects');
+                                if (el) {
+                                    const y = el.getBoundingClientRect().top + window.pageYOffset - 90;
+                                    window.scrollTo({ top: y, behavior: 'smooth' });
+                                }
+                            }}
+                        >
                             View Projects
                         </Button>
                         <Button

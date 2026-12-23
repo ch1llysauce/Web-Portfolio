@@ -10,7 +10,8 @@ import { useTheme } from '../context/ThemeContext';
 export const ProjectDetails: React.FC = () => {
   const { theme } = useTheme();
   const { slug } = useParams<{ slug: string }>();
-  const [isLightboxOpen, setIsLightboxOpen] = useState(false);
+  const [lightboxSlug, setLightboxSlug] = useState<string | null>(null);
+  const isLightboxOpen = Boolean(slug && lightboxSlug === slug);
   const projectIndex = projects.findIndex((p) => p.slug === slug || p.id === slug);
   const project = projectIndex >= 0 ? projects[projectIndex] : undefined;
 
@@ -19,15 +20,11 @@ export const ProjectDetails: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    setIsLightboxOpen(false);
-  }, [slug]);
-
-  useEffect(() => {
     if (!isLightboxOpen) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setIsLightboxOpen(false);
+        setLightboxSlug(null);
       }
     };
 
@@ -132,7 +129,7 @@ export const ProjectDetails: React.FC = () => {
             <div className="lg:col-span-7">
               <button
                 type="button"
-                onClick={() => setIsLightboxOpen(true)}
+                onClick={() => setLightboxSlug(slug ?? null)}
                 className="group relative block w-full overflow-hidden rounded-xl bg-slate-100 dark:bg-[#161c2e] border border-slate-200 dark:border-white/[0.08] hover:border-sky-500/50 ring-1 ring-inset ring-black/[0.03] dark:ring-white/[0.04] shadow-lg dark:shadow-2xl cursor-zoom-in transition-colors text-left"
                 title={`View ${project.title} screenshot full size`}
               >
@@ -225,7 +222,7 @@ export const ProjectDetails: React.FC = () => {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
               className="fixed inset-0 bg-slate-900/70 dark:bg-black/80 backdrop-blur-md cursor-pointer"
-              onClick={() => setIsLightboxOpen(false)}
+              onClick={() => setLightboxSlug(null)}
               aria-hidden="true"
             />
             <motion.div
@@ -237,7 +234,7 @@ export const ProjectDetails: React.FC = () => {
             >
               <button
                 type="button"
-                onClick={() => setIsLightboxOpen(false)}
+                onClick={() => setLightboxSlug(null)}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/95 dark:bg-[#12182b]/95 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/15 hover:border-sky-500/50 shadow-lg cursor-pointer transition-colors"
                 aria-label="Close full-size preview"
               >

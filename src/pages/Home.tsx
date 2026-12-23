@@ -12,20 +12,26 @@ export const Home: React.FC = () => {
   const location = useLocation();
 
   useEffect(() => {
-    if (location.hash) {
-      const id = location.hash.replace('#', '');
-      if (id === 'hero') {
+    const stateTarget = (location.state as { scrollTo?: string } | null)?.scrollTo;
+    const hashTarget = location.hash ? location.hash.replace('#', '') : '';
+    const targetId = stateTarget || hashTarget;
+
+    if (window.location.hash) {
+      window.history.replaceState(null, '', '/');
+    }
+
+    if (targetId) {
+      if (targetId === 'hero') {
         window.scrollTo({ top: 0, behavior: 'smooth' });
-        window.history.replaceState(null, '', '/');
         return;
       }
 
-      const element = document.getElementById(id);
+      const element = document.getElementById(targetId);
       if (element) {
         setTimeout(() => {
           let yOffset = -90; // Default navbar offset
 
-          if (id === 'journey') {
+          if (targetId === 'journey') {
             const elementHeight = element.offsetHeight;
             const viewportHeight = window.innerHeight;
             yOffset = -Math.max(80, (viewportHeight - elementHeight) / 2);

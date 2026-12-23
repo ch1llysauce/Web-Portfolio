@@ -33,30 +33,28 @@ export const Navbar: React.FC = () => {
     }, [isOpen]);
 
     const navLinks = [
-        { label: 'Home', href: '#hero', id: 'hero' },
-        { label: 'About', href: '#about', id: 'about' },
-        { label: 'Projects', href: '#projects', id: 'projects' },
-        { label: 'Journey', href: '#journey', id: 'journey' },
-        { label: 'Contact', href: '#contact', id: 'contact' },
+        { label: 'Home', id: 'hero' },
+        { label: 'About', id: 'about' },
+        { label: 'Projects', id: 'projects' },
+        { label: 'Journey', id: 'journey' },
+        { label: 'Contact', id: 'contact' },
     ];
 
     useEffect(() => {
         if (!isHome) return;
 
         const handleScroll = () => {
+            if (window.location.hash) {
+                window.history.replaceState(null, '', window.location.pathname);
+            }
+
             if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 60) {
                 setActiveSection('contact');
-                if (window.location.hash !== '#contact') {
-                    window.history.replaceState(null, '', '#contact');
-                }
                 return;
             }
 
             if (window.scrollY < 100) {
                 setActiveSection('hero');
-                if (window.location.hash) {
-                    window.history.replaceState(null, '', window.location.pathname);
-                }
                 return;
             }
 
@@ -80,11 +78,6 @@ export const Navbar: React.FC = () => {
                 }
             }
             setActiveSection(activeId);
-
-            const targetHash = activeId === 'hero' ? '' : `#${activeId}`;
-            if (window.location.hash !== targetHash) {
-                window.history.replaceState(null, '', targetHash || window.location.pathname);
-            }
         };
 
         window.addEventListener('scroll', handleScroll, { passive: true });
@@ -94,9 +87,12 @@ export const Navbar: React.FC = () => {
     }, [isHome]);
 
     const scrollToSection = useCallback((id: string) => {
+        if (window.location.hash) {
+            window.history.replaceState(null, '', '/');
+        }
+
         if (id === 'hero') {
             window.scrollTo({ top: 0, behavior: 'smooth' });
-            window.history.replaceState(null, '', '/');
             return;
         }
 
@@ -110,7 +106,6 @@ export const Navbar: React.FC = () => {
             }
             const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
             window.scrollTo({ top: y, behavior: 'smooth' });
-            window.history.replaceState(null, '', `#${id}`);
         }
     }, []);
 
@@ -120,16 +115,16 @@ export const Navbar: React.FC = () => {
             if (isHome) {
                 scrollToSection(id);
             } else {
-                navigate(id === 'hero' ? '/' : `/#${id}`);
+                navigate('/', { state: id === 'hero' ? undefined : { scrollTo: id } });
             }
         },
         [isHome, navigate, scrollToSection]
     );
 
-    const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, hash: string) => {
+    const handleNavClick = (e: React.MouseEvent<HTMLElement>, id: string) => {
         e.preventDefault();
-        (e.currentTarget as HTMLElement).blur();
-        handleNavigateSection(hash.replace('#', ''));
+        e.currentTarget.blur();
+        handleNavigateSection(id);
     };
 
     return (
@@ -157,10 +152,10 @@ export const Navbar: React.FC = () => {
                         {navLinks.map((link) => {
                             const isActive = (isHome && activeSection === link.id) || (isProjectsPage && link.id === 'projects');
                             return (
-                                <a
+                                <button
                                     key={link.label}
-                                    href={isHome ? link.href : `/${link.href}`}
-                                    onClick={(e) => handleNavClick(e, link.href)}
+                                    type="button"
+                                    onClick={(e) => handleNavClick(e, link.id)}
                                     className={`relative px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors duration-200 cursor-pointer outline-none focus:outline-none select-none ${
                                         isActive
                                             ? 'text-sky-700 dark:text-sky-300'
@@ -176,7 +171,7 @@ export const Navbar: React.FC = () => {
                                         />
                                     )}
                                     {link.label}
-                                </a>
+                                </button>
                             );
                         })}
                     </div>
@@ -241,14 +236,14 @@ export const Navbar: React.FC = () => {
                             {navLinks.map((link) => {
                                 const isActive = (isHome && activeSection === link.id) || (isProjectsPage && link.id === 'projects');
                                 return (
-                                    <a
+                                    <button
                                         key={link.label}
-                                        href={isHome ? link.href : `/${link.href}`}
+                                        type="button"
                                         onClick={(e) => {
-                                            handleNavClick(e, link.href);
+                                            handleNavClick(e, link.id);
                                             setIsOpen(false);
                                         }}
-                                        className={`flex items-center justify-between px-4 py-3 rounded-lg text-sm font-semibold transition-all select-none ${
+                                        className={`w-full flex items-center justify-between px-4 py-3 rounded-lg text-sm font-semibold transition-all select-none cursor-pointer ${
                                             isActive
                                                 ? 'bg-sky-500/10 dark:bg-sky-500/20 text-sky-700 dark:text-sky-300 font-bold border border-sky-500/20 shadow-sm'
                                                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5'
@@ -257,7 +252,7 @@ export const Navbar: React.FC = () => {
                                     >
                                         <span>{link.label}</span>
                                         {isActive && <span className="w-1.5 h-1.5 rounded-full bg-sky-500" />}
-                                    </a>
+                                    </button>
                                 );
                             })}
                         </div>
