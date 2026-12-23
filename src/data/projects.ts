@@ -148,7 +148,7 @@ export const projects: Project[] = [
         category: ['web'],
         description: 'Interactive 2D physics engine simulating rigid body dynamics, gravity, and collisions.',
         tech_stack: ['HTML', 'CSS', 'JavaScript'],
-        image_light: '/projects/light/2d-physics-simulator.png',
+        image_light: '/projects/light/physics-simulator.png',
         featured: false,
         links: {
             web: 'https://2d-physics-engine.vercel.app',
