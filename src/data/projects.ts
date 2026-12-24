@@ -2,6 +2,50 @@ import type { Project } from "../types/projects";
 
 export const projects: Project[] = [
     {
+        id: 'physics-lab-v2',
+        slug: '2d-physics-lab-v2',
+        title: '2D Physics Lab v2',
+        tagline: 'AI · SIMULATION',
+        category: ['ai', 'fullstack', 'web'],
+        description: 'SI-unit 2D classical mechanics simulator built with pure JavaScript, featuring live KaTeX equations, air drag ghosts, a Flask ML surrogate API, and Supabase cloud scene syncing.',
+        highlights: [
+            'Velocity Verlet SI-unit simulation across 5 mechanics lessons with quadratic air drag, wind, planet/object presets, and Vacuum/Earth/Previous Run ghost overlays.',
+            'Python Flask and Scikit-Learn HistGradientBoostingRegressor surrogate API deployed on Render with In-Distribution bounds checks, proxied via Vercel (/ml-api/*) for Challenge Duel (Human vs. ML).',
+            'Supabase Google OAuth and Email/Password auth with RLS-protected scene persistence, replay keyframes, draggable telemetry scrubbing, and JSON/CSV/WebM export.'
+        ],
+        tech_stack: ['JavaScript', 'Flask', 'Supabase'],
+        image_light: '/projects/light/2d-physics-sim-v2.png',
+        image_dark: '/projects/dark/2d-physics-sim-v2.png',
+        image_position: 'object-left-top',
+        featured: false,
+        links: {
+            web: 'https://2d-physics-lab.vercel.app',
+            github: 'https://github.com/ch1llysauce/PhysicsEngine-v2.git'
+        }
+    },
+    {
+        id: 'chilly-art',
+        slug: 'chilly-art',
+        title: 'Chilly.art',
+        tagline: 'WEB · FRONTEND',
+        category: ['web'],
+        description: '3D render and animation gallery built with React and Cloudinary, featuring a rotating spotlight, 4-second hover video previews, and a theme-aware Ambilight lightbox.',
+        highlights: [
+            'Hero spotlight with orientation detection, continuous Render Reel marquee, and 4-second Cloudinary hover video previews.',
+            'Natural aspect-ratio masonry gallery with live search, media filters (Videos and Stills), and category tabs.',
+            'Theme-aware lightbox with adaptive Ambilight backdrop glow, keyboard controls (Escape, Arrow keys), and persisted Dark/Light themes.'
+        ],
+        tech_stack: ['React', 'Cloudinary', 'CSS3'],
+        image_light: '/projects/light/art-gallery-v2.png',
+        image_dark: '/projects/dark/art-gallery-v2.png',
+        image_position: 'object-left-top',
+        featured: false,
+        links: {
+            web: 'https://chilly-art.vercel.app',
+            github: 'https://github.com/ch1llysauce/Chilly-Art.git'
+        }
+    },
+    {
         id: 'mathlab',
         slug: 'mathlab',
         title: 'MathLab',
@@ -96,6 +140,11 @@ export const projects: Project[] = [
         tagline: 'WEB · MERN',
         category: ['web', 'fullstack'],
         description: 'Algorithm visualizer platform with step-by-step state animations and execution complexity breakdowns.',
+        highlights: [
+            'Interactive step-by-step algorithm execution visualizer and side-by-side performance benchmarking with custom test datasets.',
+            'MERN monorepo (client, server, shared) built with React 19, TypeScript, Express 5, Tailwind CSS v4, and MongoDB.',
+            'Email/Password auth with OTP verification, GitHub and Google OAuth, JWT session management, and API rate limiting.'
+        ],
         tech_stack: ['MERN Stack', 'Charts'],
         image_light: '/projects/light/algoinsight.png',
         image_dark: '/projects/dark/algoinsight.png',
@@ -113,6 +162,11 @@ export const projects: Project[] = [
         tagline: 'MOBILE · REACT NATIVE',
         category: ['mobile'],
         description: 'Cross-platform mobile habit tracker with Firebase cloud sync and scheduled local notifications.',
+        highlights: [
+            'Offline-first React Native (Expo SDK 54) app backed by Dexie.js local storage and Firebase cloud synchronization.',
+            'Client-side behavior, fuzzy logic, and pattern prediction engines paired with React Native Chart Kit analytics and local notifications.',
+            'Cross-platform mobile and web support with Face ID and Touch ID locking via Expo Local Authentication.'
+        ],
         tech_stack: ['React Native', 'Firebase'],
         image_light: '/projects/light/Habitsense.png',
         image_dark: '/projects/dark/Habitsense.png',
@@ -130,6 +184,11 @@ export const projects: Project[] = [
         tagline: 'WEB · FULL-STACK',
         category: ['web', 'fullstack'],
         description: 'Property booking and room management dashboard for tracking reservations and room availability.',
+        highlights: [
+            'Role-based hotel dashboard supporting Admin, Manager, Staff, and Housekeeping access enforced via Firestore security rules.',
+            'Real-time guest reservations, room lifecycle tracking (Available, Reserved, Occupied, Cleaning), and payment balance calculation.',
+            'Automated check-in and check-out confirmation emails powered by Firebase Cloud Functions v2 and SendGrid API.'
+        ],
         tech_stack: ['React.js', 'Firebase'],
         image_light: '/projects/light/hotelmanagementsystem.png',
         image_dark: '/projects/dark/hotelmanagementsystem.png',
@@ -147,6 +206,11 @@ export const projects: Project[] = [
         tagline: 'WEB · CANVAS',
         category: ['web'],
         description: 'Interactive 2D physics engine simulating rigid body dynamics, gravity, and collisions.',
+        highlights: [
+            'HTML5 Canvas 2D physics engine covering five interactive lessons: Free Fall, Kinematics, Forces and Motion, Friction, and Work and Energy.',
+            'Real-time rendering with velocity vectors, meter ruler (20 px = 1 m), and ball-to-ball plus ball-to-ground collisions.',
+            'Built-in simulation replay scrubber (0.5x, 1x, 2x) with JSON and WebM video recording export.'
+        ],
         tech_stack: ['HTML', 'CSS', 'JavaScript'],
         image_light: '/projects/light/physics-simulator.png',
         featured: false,
@@ -162,6 +226,11 @@ export const projects: Project[] = [
         tagline: 'WEB · FRONTEND',
         category: ['web'],
         description: 'Interactive web gallery showcasing digital artwork and 3D scene navigation.',
+        highlights: [
+            'First-generation React showcase organizing Blender renders and animations across Interior, Environment, Donut, and Misc sections.',
+            'Section-based filtering, randomized gallery refresh transitions, and responsive mobile drawer navigation.',
+            'Click-to-zoom image and video preview modal showcasing rendered artworks alongside Blender viewport views.'
+        ],
         tech_stack: ['React.js'],
         image_light: '/projects/light/art-gallery.png',
         featured: false,
