@@ -145,7 +145,7 @@ export const projects: Project[] = [
             'MERN monorepo (client, server, shared) built with React 19, TypeScript, Express 5, Tailwind CSS v4, and MongoDB.',
             'Email/Password auth with OTP verification, GitHub and Google OAuth, JWT session management, and API rate limiting.'
         ],
-        tech_stack: ['MERN Stack', 'Charts'],
+        tech_stack: ['MERN Stack', 'TypeScript'],
         image_light: '/projects/light/algoinsight.png',
         image_dark: '/projects/dark/algoinsight.png',
         image_position: 'object-left-top',
